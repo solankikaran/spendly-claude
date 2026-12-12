@@ -19,26 +19,11 @@
                 <span class="brand-name">Spendly</span>
             </a>
             <div class="nav-links">
-                {% if session.get('user_id') %}
-                    <span class="nav-user">{{ session['user_name'] }}</span>
-                    <a href="{{ url_for('logout') }}">Log out</a>
-                {% else %}
-                    <a href="{{ url_for('login') }}">Sign in</a>
-                    <a href="{{ url_for('register') }}" class="nav-cta">Get started</a>
-                {% endif %}
+                <a href="{{ url_for('login') }}">Sign in</a>
+                <a href="{{ url_for('register') }}" class="nav-cta">Get started</a>
             </div>
         </div>
     </nav>
-
-    {% with messages = get_flashed_messages(with_categories=true) %}
-    {% if messages %}
-    <div class="flash-messages">
-        {% for category, message in messages %}
-        <div class="flash flash-{{ category }}">{{ message }}</div>
-        {% endfor %}
-    </div>
-    {% endif %}
-    {% endwith %}
 
     <main class="main-content">
         {% block content %}{% endblock %}
@@ -49,10 +34,6 @@
             <span class="brand-icon">◈</span>
             <span class="footer-name">Spendly</span>
             <p class="footer-copy">Track every rupee. Own your finances.</p>
-            <div class="footer-links">
-                <a href="/terms">Terms and Conditions</a>
-                <a href="/privacy">Privacy Policy</a>
-            </div>
         </div>
     </footer>
 
